@@ -1,0 +1,54 @@
+:root {
+  color-scheme: dark;
+  --background: #10091a;
+  --ink: #f6f1fb;
+  --muted: #c5b8d5;
+  --accent: #a9f3ed;
+  --edge: #ffffff29;
+  font: 100%/1.65 -apple-system, BlinkMacSystemFont, "PingFang SC", "Microsoft YaHei", sans-serif;
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  min-height: 100vh;
+  color: var(--ink);
+  background: radial-gradient(ellipse at 84% 0%, #321752, transparent 39rem), var(--background);
+  overflow-wrap: anywhere;
+}
+.wrap { width: min(64rem, 100% - 2.5rem); margin-inline: auto; }
+header { border-bottom: 1px solid var(--edge); }
+.bar, .brand, nav { display: flex; align-items: center; gap: 1rem; }
+.bar { justify-content: space-between; min-height: 4.75rem; flex-wrap: wrap; padding-block: .75rem; }
+.brand { gap: .65rem; color: var(--ink); text-decoration: none; font-size: 1.2rem; font-weight: 650; }
+nav { flex-wrap: wrap; gap: .4rem 1.25rem; }
+a { color: var(--accent); text-underline-offset: .25em; }
+nav a { font-size: .92rem; }
+nav a[aria-current] { color: var(--ink); text-decoration: none; }
+a:focus-visible { outline: 2px solid var(--accent); outline-offset: 4px; border-radius: 2px; }
+main { padding-block: clamp(2.3rem, 7vw, 5.5rem); }
+h1, h2, h3, p { margin: 0; }
+h1 { font-size: clamp(2.35rem, 7vw, 5.4rem); line-height: 1.08; letter-spacing: -.06em; font-weight: 650; }
+h2 { font-size: clamp(1.25rem, 3vw, 1.65rem); line-height: 1.35; }
+h3 { font-size: 1.06rem; line-height: 1.4; }
+.lead { font-size: clamp(1.15rem, 2.5vw, 1.4rem); color: var(--muted); margin-top: 1rem; }
+.hero-logo { width: clamp(68px, 10vw, 106px); height: auto; display: block; margin-bottom: 1.2rem; }
+.columns { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1rem; margin-top: 2.5rem; }
+.card { padding: clamp(1.1rem, 4vw, 2rem); border: 1px solid var(--edge); border-radius: 1.1rem; background: #ffffff09; }
+.card p, .policy p { margin-top: .65rem; color: var(--muted); }
+.contact {
+  display: inline-block;
+  padding: .65rem 1rem;
+  margin-top: 1.4rem;
+  border: 1px solid #a9f3ed55;
+  border-radius: .65rem;
+  background: #a9f3ed13;
+  font-weight: 600;
+}
+.contact:hover { background: #a9f3ed24; }
+.jump { margin-top: 1.35rem; }
+.policy { max-width: 48rem; margin-top: 2.5rem; scroll-margin-top: 1.5rem; }
+.policy section { margin-top: 1.5rem; }
+.policy + .policy { border-top: 1px solid var(--edge); padding-top: 2rem; }
+footer { border-top: 1px solid var(--edge); padding-block: 1.5rem; color: var(--muted); font-size: .88rem; }
+footer p + p { margin-top: .2rem; }
+@media (max-width: 42rem) { .columns { grid-template-columns: 1fr; } }
